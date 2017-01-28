@@ -20,11 +20,15 @@ because you should ship it to the server binary encoded
 huge .xml files are not fun
 for networks
 
-just call .GetObjectBuilder(true) on the IMyCubeGrid
+just call .GetObjectBuilder(true) on the IMyCubeGrid then pass the result to rexxars seralize to binary.
 MyAPIGateway.Utilities.SerializeToBinary(grid.GetObjectBuilder())
+that will give you a byte array representing your grid
+do note, that will not capture sub-grids attached by pistons and rotors
+you have a 4kB limit
+what I would do is take that array, invert the order, then write it to disk
+that's enough to stop most tampering
 
 
-then pass the result to rexxars seralize to binary.
 
 
 or actually you dont have to
