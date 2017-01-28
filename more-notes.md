@@ -62,3 +62,22 @@ using (TextReader reader = MyAPIGateway.Utilities.ReadFileInGlobalStorage("test.
 text = reader.ReadToEnd();
 MyAPIGateway.Utilities.ShowMissionScreen("test", "", "file operation", text, null, "Cool");
 } 
+
+
+
+
+[SE] rexxar - Today at 4:46 PM
+public struct Grid
+{
+   DateTime Timestamp;
+   byte[] Payload;
+   int CRC;
+
+   public Grid(byte[] payload)
+   {
+      Timestamp = DateTime.Now;
+      Payload = payload;
+      CRC = payload.GetHashCode;
+   }
+}
+then serialize to disk and you're done
