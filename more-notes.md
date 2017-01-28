@@ -39,18 +39,21 @@ security?
 
 
 not really useful for this project, but here is a code snippet that took me a year to figure out how to do, for file operations, note its saving in the global file tho only handy for a file that all mods need access to,   but   handy if you need to read/write persistent data for a mod you make between reboots
-`string text = "Test";
-`//write out crap
-`using (TextWriter writer = MyAPIGateway.Utilities.WriteFileInGlobalStorage("test.txt")) 
- `{
- `writer.WriteLine(text);
-`writer.Write(" another test");
-`writer.Write(writer.NewLine);
-`}
 
-`//read in crap
-`using (TextReader reader = MyAPIGateway.Utilities.ReadFileInGlobalStorage("test.txt"))
-`{
-`text = reader.ReadToEnd();
-`MyAPIGateway.Utilities.ShowMissionScreen("test", "", "file operation", text, null, "Cool");
-`}
+(edit for formatting)
+
+string text = "Test";
+//write out crap
+using (TextWriter writer = MyAPIGateway.Utilities.WriteFileInGlobalStorage("test.txt")) 
+ {
+ writer.WriteLine(text);
+writer.Write(" another test");
+writer.Write(writer.NewLine);
+}
+
+//read in crap
+using (TextReader reader = MyAPIGateway.Utilities.ReadFileInGlobalStorage("test.txt"))
+{
+text = reader.ReadToEnd();
+MyAPIGateway.Utilities.ShowMissionScreen("test", "", "file operation", text, null, "Cool");
+} 
