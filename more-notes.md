@@ -1,0 +1,38 @@
+get the objectbuilder then serialize to xml
+
+write the object builder to global storage
+read it from global storage
+
+not quite,  basically store a ship client side, delete it, then on connect if that file exists pull it up and spawn it in
+
+you might not want to write the object builder then
+byte encode it instead.
+
+How it would probably work is admins (of cooperating servers) have a shared key stored server side.
+When a player in a ship enters a departure zone, the server generates a code based on the shared key, and that is written most likely to a file client side.   When a player joins a server running the mod - it checks client side for a transfer file.  The client side then sends the file server side, the server then checks it against the key (however it encodes) and if the key checks out, spawns the ship in,  ideally also pulling the player into the control seat
+
+anyway phoenix a simple reversing of the byte order will probably be good enough.
+but keep in mind anyone can have access to the source code of your mod
+so they will know whatever you do and should be able to replicate it
+
+still write it as binary
+because you should ship it to the server binary encoded
+huge .xml files are not fun
+for networks
+
+just call .GetObjectBuilder(true) on the IMyCubeGrid
+
+
+then pass the result to rexxars seralize to binary.
+
+
+or actually you dont have to
+because it will persist in memory between server sessions
+so you could just hold it ina variable then send it to the new server.
+
+
+
+security?
+1: Shared key server side.
+2: timestamp/time limit that discards files older than a few minutes
+3: binary file
