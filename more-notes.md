@@ -90,3 +90,11 @@ so we pass that data to the server, it uses our secret shared key to alter it, t
 next problem is if servers are in different time zones
 the time stamp would be the second line of defence, ie, to stop someone copying the file between server worlds connecting
 if the file is too old, its rejected
+
+
+For the time stamp to be useful tho need a way to syncronise times;
+i guess admins could be advised they need to configure a gmt offset or something in the final mod so timestamps can be trusted
+without timestamps we have a file that cant be tampered with, but it still has a potential duplication exploit
+any thoughts ?
+We could make the timestamp visable to the client side of the mod, and auto-delete old files instead of forwarding to the server.  But that makes the timestamp a weak point.   Only sending crc info to the server tho means ship must be spawn client side, which gives us a security risk again
+
