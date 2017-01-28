@@ -21,6 +21,7 @@ huge .xml files are not fun
 for networks
 
 just call .GetObjectBuilder(true) on the IMyCubeGrid
+MyAPIGateway.Utilities.SerializeToBinary(grid.GetObjectBuilder())
 
 
 then pass the result to rexxars seralize to binary.
