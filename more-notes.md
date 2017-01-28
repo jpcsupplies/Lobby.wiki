@@ -81,3 +81,9 @@ public struct Grid
    }
 }
 then serialize to disk and you're done
+
+
+so we pass that data to the server, it uses our secret shared key to alter it, then passes it back, write that to file with ship client side
+next problem is if servers are in different time zones
+the time stamp would be the second line of defence, ie, to stop someone copying the file between server worlds connecting
+if the file is too old, its rejected
