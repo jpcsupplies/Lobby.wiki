@@ -82,6 +82,9 @@ public struct Grid
 }
 then serialize to disk and you're done
 
+[SE] rexxar - Today at 4:43 PM
+what I would do is take that array, invert the order, then write it to disk
+that's enough to stop most tampering
 
 so we pass that data to the server, it uses our secret shared key to alter it, then passes it back, write that to file with ship client side
 next problem is if servers are in different time zones
